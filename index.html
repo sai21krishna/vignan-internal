@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internal Marks Calculator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background: url('MBR_1895.JPG') no-repeat center center fixed;
+background-size: cover;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+margin:0;
+padding: 20px;
+}
+
+.container{
+background:rgba(255, 255, 255, 0.2); /* Very transparent white */
+backdrop-filter: blur(10px); /* Frosted glass effect */
+-webkit-backdrop-filter: blur(10px); /* For Safari support */
+padding:35px;
+width:100%;
+max-width:400px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size: clamp(20px, 5vw, 24px);
+}
+
+.form-group{
+margin-bottom:12px;
+}
+
+label{
+font-weight:bold;
+display:block;
+margin-bottom:5px;
+font-size: 14px;
+}
+
+input{
+width:100%;
+padding:8px;
+border:1px solid rgba(255, 255, 255, 0.4);
+background: rgba(255, 255, 255, 0.5); /* Semi-transparent inputs */
+border-radius:6px;
+font-size: 16px; /* Prevents iOS zooming */
+}
+
+.t5-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+@media (max-width: 320px) {
+  .t5-grid {
+    grid-template-columns: 1fr;
+  }
+  .container {
+    padding: 20px;
+  }
+}
+
+button{
+width:100%;
+padding:12px;
+background:#667eea;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+margin-top:15px;
+cursor:pointer;
+transition: background 0.3s;
+}
+
+button:hover{
+background:#5563d6;
+}
+
+.banner-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 20px auto;
+  object-fit: contain;
+  border-radius: 8px; /* Optional slight rounding to match the design */
+}
+
+.result{
+margin-top:20px;
+text-align:center;
+font-size:18px;
+font-weight:bold;
+}
+
+.small{
+font-size:14px;
+margin-top:5px;
+color:#444;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="vig_logo.png" alt="Vignan's University" class="banner-logo">
+
+<h2>Internal Marks Calculator</h2>
+
+<div class="form-group">
+<label>PRET1 (Out of 10)</label>
+<input type="number" id="pret1">
+</div>
+
+<div class="form-group">
+<label>T1 (Out of 20)</label>
+<input type="number" id="t1">
+</div>
+
+<div class="form-group">
+<label>T2 (Out of 5)</label>
+<input type="number" id="t2">
+</div>
+
+<div class="form-group">
+<label>T3 (Out of 5)</label>
+<input type="number" id="t3">
+</div>
+
+<div class="form-group">
+<label>T4 (Out of 20)</label>
+<input type="number" id="t4">
+</div>
+
+<div class="form-group">
+<label>T5 (Each out of 20)</label>
+
+<div class="t5-grid">
+<input type="number" id="t5_1" placeholder="Assignment 1">
+<input type="number" id="t5_2" placeholder="Assignment 2">
+<input type="number" id="t5_3" placeholder="Assignment 3">
+<input type="number" id="t5_4" placeholder="Assignment 4">
+</div>
+
+</div>
+<div class="small">
+T5 Total: <span id="t5total">0</span><br>
+T5 Average: <span id="t5avg">0</span>
+</div>
+
+<button onclick="calculateMarks()">Calculate Total</button>
+
+<div class="result">
+Internal Marks: <span id="total">0</span> / 60
+</div>
+
+
+
+</div>
+
+<script>
+
+function calculateMarks(){
+
+let pret1 = parseFloat(document.getElementById("pret1").value) || 0;
+let t1 = parseFloat(document.getElementById("t1").value) || 0;
+let t2 = parseFloat(document.getElementById("t2").value) || 0;
+let t3 = parseFloat(document.getElementById("t3").value) || 0;
+let t4 = parseFloat(document.getElementById("t4").value) || 0;
+
+let t51 = parseFloat(document.getElementById("t5_1").value) || 0;
+let t52 = parseFloat(document.getElementById("t5_2").value) || 0;
+let t53 = parseFloat(document.getElementById("t5_3").value) || 0;
+let t54 = parseFloat(document.getElementById("t5_4").value) || 0;
+
+
+let pret1Reduced = (pret1/10) * 6;
+let t1Reduced = (t1/20) * 8;
+let t2Reduced = (t2/5) * 3;
+let t3Reduced = (t3/5) * 3;
+let t4Reduced = t4;
+
+
+let t5Total = t51 + t52 + t53 + t54;
+let t5Average = t5Total / 4;
+
+
+
+let total = pret1Reduced + t1Reduced + t2Reduced + t3Reduced + t4Reduced + t5Average;
+
+document.getElementById("total").innerText = total.toFixed(2);
+document.getElementById("t5total").innerText = t5Total.toFixed(2);
+document.getElementById("t5avg").innerText = t5Average.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>
